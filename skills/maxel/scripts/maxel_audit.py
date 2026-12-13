@@ -97,12 +97,16 @@ def _collect_git_stats(repo: Path) -> dict[str, Any]:
     if not ok:
         return {
             "is_git": False,
+            "is_shallow": False,
             "commit_count": 0,
             "issue_pr_refs": 0,
             "net_negative_commits": 0,
             "recent_subjects": [],
             "focused_commits": 0,
         }
+
+    _, shallow_raw = _run_git(repo, ["rev-parse", "--is-shallow-repository"])
+    is_shallow = shallow_raw.strip().lower() == "true"
 
     _, count_raw = _run_git(repo, ["rev-list", "--count", "HEAD"])
     commit_count = int(count_raw) if count_raw.isdigit() else 0
@@ -134,6 +138,7 @@ def _collect_git_stats(repo: Path) -> dict[str, Any]:
 
     return {
         "is_git": True,
+        "is_shallow": is_shallow,
         "commit_count": commit_count,
         "issue_pr_refs": issue_pr_refs,
         "net_negative_commits": net_negative,
@@ -156,6 +161,9 @@ def score_execution_leverage(repo: Path, files: list[Path], git_info: dict[str, 
         gaps.append("Build an evidence-dense cluster of 6-9 cohesive commits before profiling.")
     else:
         gaps.append("Initialize git and ship cohesive, reviewable commits (target 6-9 per cluster).")
+
+    if git_info.get("is_shallow") and git_info["commit_count"] < 6:
+        gaps.append("Shallow git clone detected — pass fetch-depth: 0 in CI checkout so full commit history is audited.")
 
     if git_info["focused_commits"] >= 3:
         score += 2.0

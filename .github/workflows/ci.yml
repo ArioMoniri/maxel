@@ -10,6 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -26,12 +28,25 @@ jobs:
         run: |
           python3 -c "
           import json, xml.etree.ElementTree as ET
-          for p in ['assets/lottie/maxel-orbit.json', 'assets/lottie/score-meter.json']:
+          lotties = [
+              'assets/lottie/maxel-logo-reveal.json',
+              'assets/lottie/maxel-orbit.json',
+              'assets/lottie/score-meter.json',
+          ]
+          for p in lotties:
               d = json.load(open(p))
-              assert d['v'] == '5.9.6' and len(d['layers']) >= 3, p
-          for s in ['assets/hero-dark.svg', 'assets/hero-light.svg', 'assets/axes-pulse.svg']:
+              assert d['v'] == '5.9.6' and d['fr'] == 60 and len(d['layers']) >= 7, p
+          svgs = [
+              'assets/logo.svg',
+              'assets/logo-light.svg',
+              'assets/hero-dark.svg',
+              'assets/hero-light.svg',
+              'assets/axes-pulse.svg',
+              'assets/axes-pulse-light.svg',
+          ]
+          for s in svgs:
               ET.parse(s)
-          print('All Lottie JSON & SVG assets valid.')
+          print(f'All {len(lotties)} Lottie JSON & {len(svgs)} SVG assets valid.')
           "
 
       - name: Run maxel self-audit readiness gate

@@ -93,6 +93,29 @@ class TestMaxelAudit(unittest.TestCase):
         code = maxel_audit.main(["--repo", "/nonexistent/path/for/maxel/test"])
         self.assertEqual(code, 2)
 
+    def test_shallow_clone_reports_fetch_depth_hint(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            origin = base / "origin"
+            shallow = base / "shallow"
+            origin.mkdir()
+            subprocess.run(["git", "init"], cwd=origin, check=True, capture_output=True)
+            subprocess.run(["git", "config", "user.email", "dev@example.com"], cwd=origin, check=True)
+            subprocess.run(["git", "config", "user.name", "Dev"], cwd=origin, check=True)
+            for idx in range(3):
+                (origin / f"f{idx}.txt").write_text(f"v{idx}\n", encoding="utf-8")
+                subprocess.run(["git", "add", "."], cwd=origin, check=True)
+                subprocess.run(["git", "commit", "-m", f"feat: step {idx}"], cwd=origin, check=True, capture_output=True)
+
+            subprocess.run(
+                ["git", "clone", "--depth", "1", f"file://{origin}", str(shallow)],
+                check=True,
+                capture_output=True,
+            )
+            res = maxel_audit.audit_repo(shallow)
+            el = next(a for a in res["axes"] if a["code"] == "EL")
+            self.assertTrue(any("fetch-depth: 0" in g for g in el["gaps"]), el["gaps"])
+
 
 if __name__ == "__main__":
     unittest.main()
