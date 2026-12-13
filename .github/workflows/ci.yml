@@ -24,10 +24,10 @@ jobs:
       - name: Check installer syntax
         run: bash -n install.sh
 
-      - name: Validate Lottie JSON & SVG assets
+      - name: Validate Lottie JSON, SVG & Image assets
         run: |
           python3 -c "
-          import json, xml.etree.ElementTree as ET
+          import json, pathlib, xml.etree.ElementTree as ET
           lotties = [
               'assets/lottie/maxel-logo-reveal.json',
               'assets/lottie/maxel-orbit.json',
@@ -35,10 +35,14 @@ jobs:
           ]
           for p in lotties:
               d = json.load(open(p))
-              assert d['v'] == '5.9.6' and d['fr'] == 60 and len(d['layers']) >= 7, p
+              assert d['v'] == '5.9.6' and d['fr'] == 60 and len(d['layers']) >= 9, p
           svgs = [
               'assets/logo.svg',
               'assets/logo-light.svg',
+              'assets/yc-hero-dark.svg',
+              'assets/yc-hero-light.svg',
+              'assets/yc-axes-dark.svg',
+              'assets/yc-axes-light.svg',
               'assets/hero-dark.svg',
               'assets/hero-light.svg',
               'assets/axes-pulse.svg',
@@ -46,7 +50,9 @@ jobs:
           ]
           for s in svgs:
               ET.parse(s)
-          print(f'All {len(lotties)} Lottie JSON & {len(svgs)} SVG assets valid.')
+          for img in ['assets/yc-logo.png', 'assets/yc-cli-art.png', 'assets/yc-cli-demo.gif', 'assets/yc-lottie-demo.gif']:
+              assert pathlib.Path(img).stat().st_size > 1024, img
+          print(f'All {len(lotties)} Lottie JSON, {len(svgs)} SVG & 4 visual assets valid.')
           "
 
       - name: Run maxel self-audit readiness gate

@@ -1,58 +1,17 @@
-<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="maxel logo (light)">
-  <defs>
-    <linearGradient id="bg-light" x1="24" y1="24" x2="488" y2="488" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="100%" stop-color="#F1F5F9"/>
-    </linearGradient>
-    <radialGradient id="glow-light" cx="50%" cy="46%" r="48%">
-      <stop offset="0%" stop-color="#FF6600" stop-opacity="0.14"/>
-      <stop offset="65%" stop-color="#38BDF8" stop-opacity="0.06"/>
-      <stop offset="100%" stop-color="#0A0E17" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="core-light" x1="130" y1="120" x2="380" y2="390" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0F172A"/>
-      <stop offset="100%" stop-color="#1E293B"/>
-    </linearGradient>
-    <linearGradient id="m-grad-light" x1="180" y1="190" x2="332" y2="335" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="100%" stop-color="#F8FAFC"/>
-    </linearGradient>
-    <linearGradient id="spark-light" x1="256" y1="180" x2="256" y2="245" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#F59E0B"/>
-      <stop offset="100%" stop-color="#FF6600"/>
-    </linearGradient>
-  </defs>
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="maxel Y Combinator style logo (light)">
+  <!-- YC editorial canvas -->
+  <rect x="8" y="8" width="496" height="496" rx="36" fill="#F6F6EF" stroke="#DCD9CE" stroke-width="4"/>
 
-  <!-- Squircle container -->
-  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#bg-light)" stroke="#CBD5E1" stroke-width="6"/>
-  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#glow-light)"/>
+  <!-- Iconic YC Orange square tile -->
+  <rect x="80" y="80" width="352" height="352" rx="8" fill="#FF6600"/>
 
-  <!-- Outer calibration orbit -->
-  <circle cx="256" cy="256" r="206" stroke="#CBD5E1" stroke-width="2.5" stroke-dasharray="6 10" opacity="0.8"/>
+  <!-- Crisp Swiss geometric white M -->
+  <path d="M 152.80 330.90 L 152.80 133.10 L 202.25 133.10 L 256.00 262.10 L 309.75 133.10 L 359.20 133.10 L 359.20 330.90 L 320.50 330.90 L 320.50 193.30 L 273.20 309.40 L 238.80 309.40 L 191.50 193.30 L 191.50 330.90 Z" fill="#FFFFFF"/>
 
-  <!-- 5-Axis precision ring -->
-  <g>
-    <path d="M 280.77 79.73 A 178.00 178.00 0 0 1 415.99 177.97" stroke="#FF6600" stroke-width="14" stroke-linecap="round"/>
-    <path d="M 431.30 225.09 A 178.00 178.00 0 0 1 379.65 384.04" stroke="#F59E0B" stroke-width="14" stroke-linecap="round"/>
-    <path d="M 339.57 413.16 A 178.00 178.00 0 0 1 172.43 413.16" stroke="#22C55E" stroke-width="14" stroke-linecap="round"/>
-    <path d="M 132.35 384.04 A 178.00 178.00 0 0 1 80.70 225.09" stroke="#38BDF8" stroke-width="14" stroke-linecap="round"/>
-    <path d="M 96.01 177.97 A 178.00 178.00 0 0 1 231.23 79.73" stroke="#A78BFA" stroke-width="14" stroke-linecap="round"/>
-  </g>
-
-  <!-- 5-Axis constellation nodes -->
-  <g>
-    <circle cx="377.08" cy="89.34" r="6.5" fill="#FF6600"/>
-    <circle cx="451.92" cy="319.66" r="6.5" fill="#F59E0B"/>
-    <circle cx="256.00" cy="462.00" r="6.5" fill="#22C55E"/>
-    <circle cx="60.08" cy="319.66" r="6.5" fill="#38BDF8"/>
-    <circle cx="134.92" cy="89.34" r="6.5" fill="#A78BFA"/>
-  </g>
-
-  <!-- Hexagonal obsidian emblem core -->
-  <path d="M 377.24 186.00 L 377.24 326.00 L 256.00 396.00 L 134.76 326.00 L 134.76 186.00 L 256.00 116.00 Z" fill="url(#core-light)" stroke="#334155" stroke-width="4" stroke-linejoin="round"/>
-  <circle cx="256" cy="256" r="118" stroke="#FF6600" stroke-opacity="0.16" stroke-width="2"/>
-
-  <!-- Geometric M prism monogram & apex spark -->
-  <path d="M 181.48 329.56 L 181.48 225.88 L 210.64 206.44 L 256.00 271.24 L 301.36 206.44 L 330.52 225.88 L 330.52 329.56 L 301.36 329.56 L 301.36 251.80 L 256.00 313.36 L 210.64 251.80 L 210.64 329.56 Z" fill="url(#m-grad-light)"/>
-  <path d="M 256.00 196.72 L 272.20 217.78 L 256.00 238.84 L 239.80 217.78 Z" fill="url(#spark-light)"/>
+  <!-- 5-axis precision gauge ticks along bottom inner edge -->
+  <rect x="159" y="388" width="10" height="44" fill="#FFFFFF"/>
+  <rect x="205" y="404" width="10" height="28" fill="#FFFFFF"/>
+  <rect x="251" y="388" width="10" height="44" fill="#FFFFFF"/>
+  <rect x="297" y="404" width="10" height="28" fill="#FFFFFF"/>
+  <rect x="343" y="388" width="10" height="44" fill="#FFFFFF"/>
 </svg>

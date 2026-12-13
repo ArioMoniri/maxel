@@ -1,0 +1,42 @@
+<svg width="880" height="54" viewBox="0 0 880 54" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five YC Paxel axes strip (light)">
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10.5px; font-weight: 700; letter-spacing: 0.2px; }
+    .chip1 { animation: p 2.8s ease-in-out infinite 0.0s; }
+    .chip2 { animation: p 2.8s ease-in-out infinite 0.35s; }
+    .chip3 { animation: p 2.8s ease-in-out infinite 0.70s; }
+    .chip4 { animation: p 2.8s ease-in-out infinite 1.05s; }
+    .chip5 { animation: p 2.8s ease-in-out infinite 1.40s; }
+    @keyframes p { 0%, 100% { opacity: 0.62; } 50% { opacity: 1.0; } }
+  </style>
+  <rect x="1" y="1" width="878" height="52" rx="8" fill="#F6F6EF" stroke="#D8D5C8" stroke-width="1.2"/>
+  <g transform="translate(14, 11)">
+    <rect x="0" y="0" width="156" height="32" rx="4" fill="#FFFFFF" stroke="#DCD9CE" stroke-width="1"/>
+    <rect class="chip1" x="7" y="7" width="18" height="18" rx="2" fill="#FF6600"/>
+    <text x="16" y="19.5" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800" class="mono">01</text>
+    <text x="33" y="20" fill="#111111" class="mono">EL · EXECUTION</text>
+  </g>
+  <g transform="translate(180, 11)">
+    <rect x="0" y="0" width="150" height="32" rx="4" fill="#FFFFFF" stroke="#DCD9CE" stroke-width="1"/>
+    <rect class="chip2" x="7" y="7" width="18" height="18" rx="2" fill="#FF6600"/>
+    <text x="16" y="19.5" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800" class="mono">02</text>
+    <text x="33" y="20" fill="#111111" class="mono">ST · STEERING</text>
+  </g>
+  <g transform="translate(340, 11)">
+    <rect x="0" y="0" width="186" height="32" rx="4" fill="#FFFFFF" stroke="#DCD9CE" stroke-width="1"/>
+    <rect class="chip3" x="7" y="7" width="18" height="18" rx="2" fill="#FF6600"/>
+    <text x="16" y="19.5" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800" class="mono">03</text>
+    <text x="33" y="20" fill="#111111" class="mono">PT · PRODUCT TRUST</text>
+  </g>
+  <g transform="translate(536, 11)">
+    <rect x="0" y="0" width="152" height="32" rx="4" fill="#FFFFFF" stroke="#DCD9CE" stroke-width="1"/>
+    <rect class="chip4" x="7" y="7" width="18" height="18" rx="2" fill="#FF6600"/>
+    <text x="16" y="19.5" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800" class="mono">04</text>
+    <text x="33" y="20" fill="#111111" class="mono">PL · PLANNING</text>
+  </g>
+  <g transform="translate(698, 11)">
+    <rect x="0" y="0" width="168" height="32" rx="4" fill="#FFFFFF" stroke="#DCD9CE" stroke-width="1"/>
+    <rect class="chip5" x="7" y="7" width="18" height="18" rx="2" fill="#FF6600"/>
+    <text x="16" y="19.5" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800" class="mono">05</text>
+    <text x="33" y="20" fill="#111111" class="mono">EQ · QUALITY</text>
+  </g>
+</svg>

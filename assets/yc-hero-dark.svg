@@ -1,0 +1,112 @@
+<svg width="880" height="240" viewBox="0 0 880 240" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="maxel — Y Combinator Paxel readiness skill and local 5-axis scorer">
+  <defs>
+    <pattern id="yc-grid-dark" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#1D1D22" stroke-width="0.8"/>
+    </pattern>
+  </defs>
+
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Inter, Arial, sans-serif; }
+    .scan-box { transform-origin: 114px 120px; animation: scanPulse 3.6s ease-in-out infinite; }
+    .t1 { animation: tickPulse 2.4s ease-in-out infinite 0.0s; }
+    .t2 { animation: tickPulse 2.4s ease-in-out infinite 0.2s; }
+    .t3 { animation: tickPulse 2.4s ease-in-out infinite 0.4s; }
+    .t4 { animation: tickPulse 2.4s ease-in-out infinite 0.6s; }
+    .t5 { animation: tickPulse 2.4s ease-in-out infinite 0.8s; }
+    .blink { animation: cursorPulse 1.4s ease-in-out infinite; }
+    .dot-live { animation: cursorPulse 2.0s ease-in-out infinite; }
+    .bar1 { transform-origin: 42px 0px; animation: barWave 4.4s ease-in-out infinite 0.0s; }
+    .bar2 { transform-origin: 42px 0px; animation: barWave 4.4s ease-in-out infinite 0.25s; }
+    .bar3 { transform-origin: 42px 0px; animation: barWave 4.4s ease-in-out infinite 0.50s; }
+    .bar4 { transform-origin: 42px 0px; animation: barWave 4.4s ease-in-out infinite 0.75s; }
+    .bar5 { transform-origin: 42px 0px; animation: barWave 4.4s ease-in-out infinite 1.00s; }
+
+    @keyframes scanPulse {
+      0%, 100% { transform: scale(1.0); opacity: 0.42; }
+      50% { transform: scale(1.055); opacity: 0.95; }
+    }
+    @keyframes tickPulse {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1.0; }
+    }
+    @keyframes cursorPulse {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 1.0; }
+    }
+    @keyframes barWave {
+      0%, 100% { transform: scaleX(0.93); }
+      50% { transform: scaleX(1.0); }
+    }
+  </style>
+
+  <!-- YC Card Container & Architectural Grid -->
+  <rect x="1" y="1" width="878" height="238" rx="10" fill="#0E0E10" stroke="#2A2A32" stroke-width="1.5"/>
+  <rect x="1" y="1" width="878" height="238" rx="10" fill="url(#yc-grid-dark)"/>
+  <!-- Iconic YC Orange top rule -->
+  <rect x="1" y="1" width="878" height="4" rx="2" fill="#FF6600"/>
+
+  <!-- Left: Iconic YC Square [M] Tile + Precision Corner Brackets -->
+  <g>
+    <g class="scan-box">
+      <path d="M 38 66 L 38 44 L 60 44" stroke="#FF6600" stroke-width="2.2" stroke-linecap="square"/>
+      <path d="M 168 44 L 190 44 L 190 66" stroke="#FF6600" stroke-width="2.2" stroke-linecap="square"/>
+      <path d="M 190 174 L 190 196 L 168 196" stroke="#FF6600" stroke-width="2.2" stroke-linecap="square"/>
+      <path d="M 60 196 L 38 196 L 38 174" stroke="#FF6600" stroke-width="2.2" stroke-linecap="square"/>
+    </g>
+    <rect x="52" y="58" width="124" height="124" rx="4" fill="#FF6600"/>
+    <path d="M 77.52 145.96 L 77.52 76.04 L 95.00 76.04 L 114.00 121.64 L 133.00 76.04 L 150.48 76.04 L 150.48 145.96 L 136.80 145.96 L 136.80 97.32 L 120.08 138.36 L 107.92 138.36 L 91.20 97.32 L 91.20 145.96 Z" fill="#FFFFFF"/>
+      <rect class="t1" x="80" y="167" width="4" height="15" fill="#FFFFFF"/>
+      <rect class="t2" x="96" y="172" width="4" height="10" fill="#FFFFFF"/>
+      <rect class="t3" x="112" y="167" width="4" height="15" fill="#FFFFFF"/>
+      <rect class="t4" x="128" y="172" width="4" height="10" fill="#FFFFFF"/>
+      <rect class="t5" x="144" y="167" width="4" height="15" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Center: YC Tag, Swiss Wordmark & Copy -->
+  <g transform="translate(216, 42)">
+    <rect x="0" y="0" width="238" height="26" rx="4" fill="#1D140E" stroke="#FF6600" stroke-width="1"/>
+    <rect class="dot-live" x="10" y="8" width="10" height="10" rx="1.5" fill="#FF6600"/>
+    <text x="28" y="16.5" fill="#FF8533" font-size="10.5" font-weight="700" letter-spacing="0.5" class="mono">Y COMBINATOR · PAXEL SKILL</text>
+
+    <text x="0" y="78" fill="#F6F6EF" font-size="48" font-weight="800" letter-spacing="-1.6" class="sans">maxel</text>
+    <rect x="142" y="45" width="10" height="35" rx="1.5" fill="#FF6600" class="blink"/>
+
+    <text x="0" y="109" fill="#A8A8A0" font-size="14.5" font-weight="400" class="sans">Audit local repos, sharpen real AI agent habits,</text>
+    <text x="0" y="130" fill="#A8A8A0" font-size="14.5" font-weight="400" class="sans">and verify 5-axis readiness before YC Paxel.</text>
+
+    <text x="0" y="160" fill="#787872" font-size="10.5" font-weight="700" letter-spacing="0.4" class="mono">ZERO DEPS  ·  5 AXES / 50  ·  FAIL-CLOSED</text>
+  </g>
+
+  <!-- Right: Editorial YC Paxel Readiness Sheet -->
+  <g transform="translate(600, 30)">
+    <rect x="0" y="0" width="250" height="182" rx="6" fill="#16161A" stroke="#2A2A32" stroke-width="1.2"/>
+    <text x="16" y="25" fill="#9A9A94" font-size="10" font-weight="700" letter-spacing="0.6" class="mono">YC PAXEL AUDIT</text>
+    <rect x="158" y="11" width="76" height="20" rx="3" fill="#0D2918" stroke="#1E5934" stroke-width="1"/>
+    <text x="196" y="24.5" text-anchor="middle" fill="#4ADE80" font-size="10.5" font-weight="700" class="mono">46.0 / 50</text>
+    <line x1="16" y1="42" x2="234" y2="42" stroke="#25252C" stroke-width="1"/>
+    <!-- 42/50 threshold tick -->
+    <line x1="165" y1="54" x2="165" y2="174" stroke="#4ADE80" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="3 3"/>
+
+    <text x="16" y="73" fill="#F6F6EF" font-size="10.5" font-weight="700" class="mono">EL</text>
+    <rect x="42" y="65" width="146" height="8" rx="2" fill="#23232A"/>
+    <rect class="bar1" x="42" y="65" width="118" height="8" rx="2" fill="#FF6600"/>
+    <text x="232" y="73" text-anchor="end" fill="#A8A8A0" font-size="10" font-weight="700" class="mono">8.0</text>
+    <text x="16" y="97" fill="#F6F6EF" font-size="10.5" font-weight="700" class="mono">ST</text>
+    <rect x="42" y="89" width="146" height="8" rx="2" fill="#23232A"/>
+    <rect class="bar2" x="42" y="89" width="146" height="8" rx="2" fill="#FF8533"/>
+    <text x="232" y="97" text-anchor="end" fill="#A8A8A0" font-size="10" font-weight="700" class="mono">10.0</text>
+    <text x="16" y="121" fill="#F6F6EF" font-size="10.5" font-weight="700" class="mono">PT</text>
+    <rect x="42" y="113" width="146" height="8" rx="2" fill="#23232A"/>
+    <rect class="bar3" x="42" y="113" width="146" height="8" rx="2" fill="#22C55E"/>
+    <text x="232" y="121" text-anchor="end" fill="#A8A8A0" font-size="10" font-weight="700" class="mono">10.0</text>
+    <text x="16" y="145" fill="#F6F6EF" font-size="10.5" font-weight="700" class="mono">PL</text>
+    <rect x="42" y="137" width="146" height="8" rx="2" fill="#23232A"/>
+    <rect class="bar4" x="42" y="137" width="146" height="8" rx="2" fill="#F59E0B"/>
+    <text x="232" y="145" text-anchor="end" fill="#A8A8A0" font-size="10" font-weight="700" class="mono">10.0</text>
+    <text x="16" y="169" fill="#F6F6EF" font-size="10.5" font-weight="700" class="mono">EQ</text>
+    <rect x="42" y="161" width="146" height="8" rx="2" fill="#23232A"/>
+    <rect class="bar5" x="42" y="161" width="118" height="8" rx="2" fill="#E4E4DC"/>
+    <text x="232" y="169" text-anchor="end" fill="#A8A8A0" font-size="10" font-weight="700" class="mono">8.0</text>
+  </g>
+</svg>

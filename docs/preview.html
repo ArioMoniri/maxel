@@ -1,31 +1,31 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>maxel — Interactive Brand &amp; Lottie Asset Showcase</title>
+  <title>maxel — Y Combinator (YC) Style Brand, CLI Art &amp; Lottie Showcase</title>
   <link rel="icon" type="image/svg+xml" href="../assets/logo.svg" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <style>
     :root {
-      --bg: #090d16;
-      --surface: #101726;
-      --stage: #0b101c;
-      --border: #22304a;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --btn-bg: #172033;
+      --bg: #f6f6ef;
+      --surface: #ffffff;
+      --stage: #0e0e10;
+      --border: #d8d5c8;
+      --text: #111111;
+      --muted: #52524e;
+      --btn-bg: #ffffff;
       --accent: #ff6600;
     }
-    [data-theme="light"] {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --stage: #f1f5f9;
-      --border: #cbd5e1;
-      --text: #0f172a;
-      --muted: #475569;
-      --btn-bg: #f8fafc;
-      --accent: #ea580c;
+    [data-theme="dark"] {
+      --bg: #0e0e10;
+      --surface: #16161a;
+      --stage: #0b0b0d;
+      --border: #2a2a32;
+      --text: #f6f6ef;
+      --muted: #9a9a94;
+      --btn-bg: #1c1c22;
+      --accent: #ff6600;
     }
     [data-theme="dark"] .light-only { display: none; }
     [data-theme="light"] .dark-only { display: none; }
@@ -33,11 +33,11 @@
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Inter, sans-serif;
       background: var(--bg);
       color: var(--text);
       padding: 2rem 1.5rem 3.5rem;
-      transition: background 0.2s ease, color 0.2s ease;
+      transition: background 0.18s ease, color 0.18s ease;
     }
     .wrap { max-width: 1040px; margin: 0 auto; }
     header {
@@ -47,34 +47,35 @@
       justify-content: space-between;
       gap: 1rem;
       margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid var(--accent);
     }
     .brand { display: flex; align-items: center; gap: 0.85rem; }
-    .brand img { width: 46px; height: 46px; border-radius: 12px; }
-    h1 { margin: 0; font-size: 1.5rem; letter-spacing: -0.025em; }
+    .brand img { width: 46px; height: 46px; border-radius: 6px; }
+    h1 { margin: 0; font-size: 1.45rem; letter-spacing: -0.025em; }
     .subtitle { margin: 0.2rem 0 0; color: var(--muted); font-size: 0.9rem; }
     .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
     button {
       background: var(--btn-bg);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 9px;
+      border-radius: 5px;
       padding: 0.45rem 0.85rem;
-      font: 600 0.78rem ui-monospace, SFMono-Regular, Menlo, monospace;
+      font: 700 0.78rem ui-monospace, SFMono-Regular, Menlo, monospace;
       cursor: pointer;
-      transition: border-color 0.15s ease, color 0.15s ease;
     }
     button:hover, button.active { border-color: var(--accent); color: var(--accent); }
     .hero-box {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 10px;
       padding: 0.9rem;
       margin-bottom: 1.25rem;
       display: flex;
       flex-direction: column;
       gap: 0.75rem;
     }
-    .hero-box img { width: 100%; height: auto; display: block; border-radius: 12px; }
+    .hero-box img { width: 100%; height: auto; display: block; border-radius: 6px; }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -84,7 +85,7 @@
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 15px;
+      border-radius: 10px;
       padding: 1.1rem;
       display: flex;
       flex-direction: column;
@@ -103,11 +104,11 @@
       letter-spacing: 0.04em;
     }
     .pill {
-      font: 700 0.7rem ui-monospace, SFMono-Regular, Menlo, monospace;
-      padding: 0.18rem 0.5rem;
-      border-radius: 999px;
-      background: rgba(255, 102, 0, 0.14);
-      color: var(--accent);
+      font: 700 0.68rem ui-monospace, SFMono-Regular, Menlo, monospace;
+      padding: 0.18rem 0.48rem;
+      border-radius: 3px;
+      background: var(--accent);
+      color: #ffffff;
     }
     .stage {
       height: 256px;
@@ -115,7 +116,7 @@
       align-items: center;
       justify-content: center;
       background: var(--stage);
-      border-radius: 12px;
+      border-radius: 8px;
       border: 1px solid var(--border);
       overflow: hidden;
       padding: 0.75rem;
@@ -135,7 +136,7 @@
     }
     .logo-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 1rem;
     }
     .logo-tile {
@@ -143,22 +144,22 @@
       place-items: center;
       gap: 0.6rem;
       padding: 1.25rem;
-      border-radius: 12px;
+      border-radius: 8px;
       border: 1px solid var(--border);
-      font: 600 0.75rem ui-monospace, monospace;
+      font: 700 0.75rem ui-monospace, monospace;
     }
-    .logo-tile.dark { background: #090d16; color: #cbd5e1; }
-    .logo-tile.light { background: #f8fafc; color: #334155; }
-    .logo-tile img { width: 108px; height: 108px; }
+    .logo-tile.dark { background: #0e0e10; color: #f6f6ef; }
+    .logo-tile.light { background: #f6f6ef; color: #111111; }
+    .logo-tile img { width: 112px; height: 112px; border-radius: 8px; }
     .scrubber {
       display: flex;
       align-items: center;
       gap: 0.75rem;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 8px;
       padding: 0.75rem 1rem;
-      font: 600 0.78rem ui-monospace, monospace;
+      font: 700 0.78rem ui-monospace, monospace;
       color: var(--muted);
     }
     input[type="range"] { flex: 1; accent-color: var(--accent); }
@@ -168,11 +169,11 @@
   <main class="wrap">
     <header>
       <div class="brand">
-        <img class="dark-only" src="../assets/logo.svg" alt="maxel logo" />
-        <img class="light-only" src="../assets/logo-light.svg" alt="maxel logo" />
+        <img class="light-only" src="../assets/logo-light.svg" alt="maxel YC logo" />
+        <img class="dark-only" src="../assets/logo.svg" alt="maxel YC logo" />
         <div>
-          <h1>maxel · Brand &amp; Lottie Showcase</h1>
-          <p class="subtitle">Live 60fps <code>lottie-web</code> playback + dark/light vector logos and hero banners.</p>
+          <h1>maxel · Y Combinator Style Brand &amp; Lottie Kit</h1>
+          <p class="subtitle">Live 60fps <code>lottie-web</code> playback + YC orange square marks, hero banners, and CLI ASCII art.</p>
         </div>
       </div>
       <div class="controls">
@@ -181,36 +182,36 @@
         <button class="speed" data-speed="0.5">0.5×</button>
         <button class="speed active" data-speed="1">1×</button>
         <button class="speed" data-speed="1.75">1.75×</button>
-        <button id="theme">Light Theme</button>
+        <button id="theme">Dark Theme</button>
       </div>
     </header>
 
     <section class="hero-box">
-      <img class="dark-only" src="../assets/hero-dark.svg" alt="maxel dark hero banner" />
-      <img class="light-only" src="../assets/hero-light.svg" alt="maxel light hero banner" />
-      <img class="dark-only" src="../assets/axes-pulse.svg" alt="maxel 5 axes dark divider" />
-      <img class="light-only" src="../assets/axes-pulse-light.svg" alt="maxel 5 axes light divider" />
+      <img class="light-only" src="../assets/yc-hero-light.svg" alt="maxel YC light hero banner" />
+      <img class="dark-only" src="../assets/yc-hero-dark.svg" alt="maxel YC dark hero banner" />
+      <img class="light-only" src="../assets/yc-axes-light.svg" alt="maxel YC 5 axes light strip" />
+      <img class="dark-only" src="../assets/yc-axes-dark.svg" alt="maxel YC 5 axes dark strip" />
     </section>
 
     <section class="grid">
       <article class="card">
         <div class="card-head">
           <h2>maxel-logo-reveal.json</h2>
-          <span class="pill">60 FPS · TRIM</span>
+          <span class="pill">YC · 60 FPS</span>
         </div>
         <div class="stage"><div id="reveal"></div></div>
       </article>
       <article class="card">
         <div class="card-head">
           <h2>maxel-orbit.json</h2>
-          <span class="pill">60 FPS · LOOP</span>
+          <span class="pill">YC · SCANNER</span>
         </div>
         <div class="stage"><div id="orbit"></div></div>
       </article>
       <article class="card">
         <div class="card-head">
           <h2>score-meter.json</h2>
-          <span class="pill">60 FPS · 5 AXES</span>
+          <span class="pill">YC · 5 AXES</span>
         </div>
         <div class="stage"><div id="meter"></div></div>
       </article>
@@ -224,17 +225,21 @@
 
     <section class="card" style="margin-top: 1.25rem;">
       <div class="card-head">
-        <h2>STANDALONE VECTOR MARKS</h2>
-        <span class="pill">SVG · 512×512</span>
+        <h2>YC SQUARE MARKS &amp; CLI ASCII ART</h2>
+        <span class="pill">SVG + PNG</span>
       </div>
       <div class="logo-row">
+        <div class="logo-tile light">
+          <img src="../assets/logo-light.svg" alt="maxel YC light SVG logo" />
+          <span>assets/logo-light.svg</span>
+        </div>
         <div class="logo-tile dark">
-          <img src="../assets/logo.svg" alt="maxel dark logo" />
+          <img src="../assets/logo.svg" alt="maxel YC dark SVG logo" />
           <span>assets/logo.svg</span>
         </div>
         <div class="logo-tile light">
-          <img src="../assets/logo-light.svg" alt="maxel light logo" />
-          <span>assets/logo-light.svg</span>
+          <img src="../assets/yc-logo.png" alt="maxel YC PNG logo" />
+          <span>assets/yc-logo.png</span>
         </div>
       </div>
     </section>
