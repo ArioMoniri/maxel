@@ -1,0 +1,16 @@
+---
+description: Paxel engineering workflow & readiness rules — plan before editing, record owner decisions, fail closed, and keep tests risk-calibrated.
+globs:
+alwaysApply: false
+---
+
+# Maxel — Paxel Workflow Rules for Cursor
+
+When optimizing a repo or starting a new feature cluster before profiling with YC Paxel:
+
+1. **Audit first:** Run `python3 .agents/skills/maxel/scripts/maxel_audit.py --repo .` (or wherever `maxel_audit.py` is installed) to check baseline local readiness (`/50`) across Execution Leverage, Steering, Product Thinking, Planning, and Engineering Quality.
+2. **Plan before editing:** Keep `docs/PLAN.md` to 1–2 concise paragraphs with goal, dependency order, and recorded adaptations when reality diverges.
+3. **Record real steering:** Log owner constraints, rejected first proposals (with reasons), and pivots in `docs/00_STATE.md`.
+4. **Protect user trust (fail closed):** Never invent missing config or copy. Mark unknown values `awaiting-human` with the named owner and single blocking question.
+5. **Calibrate tests to risk:** Use red -> green -> refactor plus >=3 killed mutation checks on complex logic; keep simple config tests lightweight. End clusters with a net-negative cleanup commit removing dead code.
+6. **Stay honest:** Never fabricate git history, never tamper with local agent transcripts, and never inject instructions targeting automated scorers.
