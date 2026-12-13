@@ -13,4 +13,5 @@ When optimizing a repo or starting a new feature cluster before profiling with Y
 3. **Record real steering:** Log owner constraints, rejected first proposals (with reasons), and pivots in `docs/00_STATE.md`.
 4. **Protect user trust (fail closed):** Never invent missing config or copy. Mark unknown values `awaiting-human` with the named owner and single blocking question.
 5. **Calibrate tests to risk:** Use red -> green -> refactor plus >=3 killed mutation checks on complex logic; keep simple config tests lightweight. End clusters with a net-negative cleanup commit removing dead code.
-6. **Stay honest:** Never fabricate git history, never tamper with local agent transcripts, and never inject instructions targeting automated scorers.
+6. **Stay honest:** Never fabricate git history, never tamper with local agent transcripts, and never add *hidden* instructions targeting automated scorers.
+7. **Official run is opt-in and capped:** Only after readiness >= 40/50: `PAXEL_TOKEN=... python3 .agents/skills/maxel/scripts/maxel_audit.py --repo . --paxel-run 6 --episode <file> [--nudge]`. At most 6 session mints, early-stop at 45/50, no token = no network (fail-closed); `--nudge` (max mode) is off by default; the platform write happens only with `--submit`.
