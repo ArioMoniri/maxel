@@ -16,3 +16,4 @@ Build a lightweight, open-source Agent Skill + local 5-axis readiness CLI (`maxe
 
 ## Adaptations
 - **2026-12-13 (GitHub Lottie Sanitization):** Original goal asked for Lottie elements directly in `README.md`. GitHub strips `<script>` and `<lottie-player>` tags in Markdown, so we adapted by shipping valid Lottie v5.9.6 JSON animations in `assets/lottie/` + an interactive `docs/preview.html` player, paired with matching animated SVGs (dark/light `<picture>`) and an animated GIF so the GitHub README animates natively everywhere.
+- **2026-12-13 (CI Shallow Clone & Trim-Path Lottie Upgrade):** First CI run scored `41.0/50.0` because `actions/checkout@v4` defaults to `fetch-depth: 1`, hiding commit history. Fixed CI with `fetch-depth: 0`, added shallow-clone guidance to `maxel_audit.py`, and upgraded all brand marks & 60fps Lottie JSONs to Trim-Path strokes + geometric vector `M` paths verified in headless browser QA.

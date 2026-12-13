@@ -1,0 +1,37 @@
+<svg width="880" height="56" viewBox="0 0 880 56" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five Paxel scoring axes animated divider (light)">
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10.8px; font-weight: 700; letter-spacing: 0.2px; }
+    .dot1 { animation: p 2.8s ease-in-out infinite 0s; }
+    .dot2 { animation: p 2.8s ease-in-out infinite 0.35s; }
+    .dot3 { animation: p 2.8s ease-in-out infinite 0.7s; }
+    .dot4 { animation: p 2.8s ease-in-out infinite 1.05s; }
+    .dot5 { animation: p 2.8s ease-in-out infinite 1.4s; }
+    @keyframes p { 0%, 100% { opacity: 0.42; } 50% { opacity: 1; } }
+  </style>
+  <rect x="1" y="2" width="878" height="52" rx="13" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <g transform="translate(16, 12)">
+    <rect x="0" y="0" width="152" height="32" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <circle class="dot1" cx="15" cy="16" r="4.2" fill="#EA580C"/>
+    <text x="27" y="20" fill="#1E293B" class="mono">EL · EXECUTION</text>
+  </g>
+  <g transform="translate(180, 12)">
+    <rect x="0" y="0" width="146" height="32" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <circle class="dot2" cx="15" cy="16" r="4.2" fill="#F59E0B"/>
+    <text x="27" y="20" fill="#1E293B" class="mono">ST · STEERING</text>
+  </g>
+  <g transform="translate(338, 12)">
+    <rect x="0" y="0" width="184" height="32" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <circle class="dot3" cx="15" cy="16" r="4.2" fill="#16A34A"/>
+    <text x="27" y="20" fill="#1E293B" class="mono">PT · PRODUCT TRUST</text>
+  </g>
+  <g transform="translate(534, 12)">
+    <rect x="0" y="0" width="150" height="32" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <circle class="dot4" cx="15" cy="16" r="4.2" fill="#0284C7"/>
+    <text x="27" y="20" fill="#1E293B" class="mono">PL · PLANNING</text>
+  </g>
+  <g transform="translate(696, 12)">
+    <rect x="0" y="0" width="168" height="32" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <circle class="dot5" cx="15" cy="16" r="4.2" fill="#7C3AED"/>
+    <text x="27" y="20" fill="#1E293B" class="mono">EQ · QUALITY</text>
+  </g>
+</svg>

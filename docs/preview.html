@@ -1,105 +1,300 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>maxel — Interactive Lottie Asset Preview</title>
+  <title>maxel — Interactive Brand &amp; Lottie Asset Showcase</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/logo.svg" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <style>
-    :root { color-scheme: dark; }
+    :root {
+      --bg: #090d16;
+      --surface: #101726;
+      --stage: #0b101c;
+      --border: #22304a;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --btn-bg: #172033;
+      --accent: #ff6600;
+    }
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --stage: #f1f5f9;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --btn-bg: #f8fafc;
+      --accent: #ea580c;
+    }
+    [data-theme="dark"] .light-only { display: none; }
+    [data-theme="light"] .dark-only { display: none; }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100vh;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
-      background: #0b0e14;
-      color: #f1f5f9;
-      display: grid;
-      place-items: center;
-      padding: 2rem;
+      background: var(--bg);
+      color: var(--text);
+      padding: 2rem 1.5rem 3.5rem;
+      transition: background 0.2s ease, color 0.2s ease;
     }
-    .wrap { max-width: 820px; width: 100%; }
-    h1 { margin: 0 0 0.4rem; font-size: 1.75rem; letter-spacing: -0.02em; }
-    p { margin: 0 0 1.5rem; color: #94a3b8; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+    .wrap { max-width: 1040px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.85rem; }
+    .brand img { width: 46px; height: 46px; border-radius: 12px; }
+    h1 { margin: 0; font-size: 1.5rem; letter-spacing: -0.025em; }
+    .subtitle { margin: 0.2rem 0 0; color: var(--muted); font-size: 0.9rem; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+    button {
+      background: var(--btn-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.45rem 0.85rem;
+      font: 600 0.78rem ui-monospace, SFMono-Regular, Menlo, monospace;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    button:hover, button.active { border-color: var(--accent); color: var(--accent); }
+    .hero-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 0.9rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .hero-box img { width: 100%; height: auto; display: block; border-radius: 12px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
     .card {
-      background: #111622;
-      border: 1px solid #232d42;
-      border-radius: 14px;
-      padding: 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
     }
     .card h2 {
-      margin: 0 0 0.75rem;
-      font: 600 0.85rem ui-monospace, SFMono-Regular, Menlo, monospace;
-      color: #cbd5e1;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+      margin: 0;
+      font: 700 0.78rem ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+    .pill {
+      font: 700 0.7rem ui-monospace, SFMono-Regular, Menlo, monospace;
+      padding: 0.18rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(255, 102, 0, 0.14);
+      color: var(--accent);
     }
     .stage {
-      height: 220px;
+      height: 256px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--stage);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      padding: 0.75rem;
+    }
+    .stage > div {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .stage svg {
+      max-width: 100% !important;
+      max-height: 100% !important;
+      width: auto !important;
+      height: auto !important;
+    }
+    .logo-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .logo-tile {
       display: grid;
       place-items: center;
-      background: #0d111a;
-      border-radius: 10px;
-      border: 1px solid #1c2436;
+      gap: 0.6rem;
+      padding: 1.25rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font: 600 0.75rem ui-monospace, monospace;
     }
-    .stage > div { width: 100%; height: 100%; }
-    .controls { display: flex; gap: 0.5rem; margin-top: 1rem; }
-    button {
-      background: #1e2738;
-      color: #f8fafc;
-      border: 1px solid #2f3b52;
-      border-radius: 8px;
-      padding: 0.45rem 0.85rem;
-      font: 600 0.8rem ui-monospace, monospace;
-      cursor: pointer;
+    .logo-tile.dark { background: #090d16; color: #cbd5e1; }
+    .logo-tile.light { background: #f8fafc; color: #334155; }
+    .logo-tile img { width: 108px; height: 108px; }
+    .scrubber {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.75rem 1rem;
+      font: 600 0.78rem ui-monospace, monospace;
+      color: var(--muted);
     }
-    button:hover { border-color: #ff6600; color: #ff6600; }
+    input[type="range"] { flex: 1; accent-color: var(--accent); }
   </style>
 </head>
 <body>
   <main class="wrap">
-    <h1>maxel · Interactive Lottie Preview</h1>
-    <p>Live <code>lottie-web</code> playback of the raw JSON files in <code>assets/lottie/</code>.</p>
-    <div class="grid">
-      <section class="card">
-        <h2>assets/lottie/maxel-orbit.json</h2>
+    <header>
+      <div class="brand">
+        <img class="dark-only" src="../assets/logo.svg" alt="maxel logo" />
+        <img class="light-only" src="../assets/logo-light.svg" alt="maxel logo" />
+        <div>
+          <h1>maxel · Brand &amp; Lottie Showcase</h1>
+          <p class="subtitle">Live 60fps <code>lottie-web</code> playback + dark/light vector logos and hero banners.</p>
+        </div>
+      </div>
+      <div class="controls">
+        <button id="toggle">Pause</button>
+        <button id="replay">Replay</button>
+        <button class="speed" data-speed="0.5">0.5×</button>
+        <button class="speed active" data-speed="1">1×</button>
+        <button class="speed" data-speed="1.75">1.75×</button>
+        <button id="theme">Light Theme</button>
+      </div>
+    </header>
+
+    <section class="hero-box">
+      <img class="dark-only" src="../assets/hero-dark.svg" alt="maxel dark hero banner" />
+      <img class="light-only" src="../assets/hero-light.svg" alt="maxel light hero banner" />
+      <img class="dark-only" src="../assets/axes-pulse.svg" alt="maxel 5 axes dark divider" />
+      <img class="light-only" src="../assets/axes-pulse-light.svg" alt="maxel 5 axes light divider" />
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <div class="card-head">
+          <h2>maxel-logo-reveal.json</h2>
+          <span class="pill">60 FPS · TRIM</span>
+        </div>
+        <div class="stage"><div id="reveal"></div></div>
+      </article>
+      <article class="card">
+        <div class="card-head">
+          <h2>maxel-orbit.json</h2>
+          <span class="pill">60 FPS · LOOP</span>
+        </div>
         <div class="stage"><div id="orbit"></div></div>
-      </section>
-      <section class="card">
-        <h2>assets/lottie/score-meter.json</h2>
+      </article>
+      <article class="card">
+        <div class="card-head">
+          <h2>score-meter.json</h2>
+          <span class="pill">60 FPS · 5 AXES</span>
+        </div>
         <div class="stage"><div id="meter"></div></div>
-      </section>
-    </div>
-    <div class="controls">
-      <button id="toggle">Pause / Play</button>
-      <button id="replay">Replay</button>
-    </div>
+      </article>
+    </section>
+
+    <section class="scrubber">
+      <span>SCRUB</span>
+      <input id="scrub" type="range" min="0" max="100" value="0" />
+      <span id="frame-label">0%</span>
+    </section>
+
+    <section class="card" style="margin-top: 1.25rem;">
+      <div class="card-head">
+        <h2>STANDALONE VECTOR MARKS</h2>
+        <span class="pill">SVG · 512×512</span>
+      </div>
+      <div class="logo-row">
+        <div class="logo-tile dark">
+          <img src="../assets/logo.svg" alt="maxel dark logo" />
+          <span>assets/logo.svg</span>
+        </div>
+        <div class="logo-tile light">
+          <img src="../assets/logo-light.svg" alt="maxel light logo" />
+          <span>assets/logo-light.svg</span>
+        </div>
+      </div>
+    </section>
   </main>
+
   <script>
-    const orbit = lottie.loadAnimation({
-      container: document.getElementById("orbit"),
-      renderer: "svg",
-      loop: true,
-      autoplay: true,
-      path: "../assets/lottie/maxel-orbit.json"
-    });
-    const meter = lottie.loadAnimation({
-      container: document.getElementById("meter"),
-      renderer: "svg",
-      loop: true,
-      autoplay: true,
-      path: "../assets/lottie/score-meter.json"
-    });
+    const opts = { renderer: "svg", loop: true, autoplay: true, rendererSettings: { preserveAspectRatio: "xMidYMid meet" } };
+    const anims = [
+      lottie.loadAnimation({ ...opts, container: document.getElementById("reveal"), path: "../assets/lottie/maxel-logo-reveal.json" }),
+      lottie.loadAnimation({ ...opts, container: document.getElementById("orbit"), path: "../assets/lottie/maxel-orbit.json" }),
+      lottie.loadAnimation({ ...opts, container: document.getElementById("meter"), path: "../assets/lottie/score-meter.json" })
+    ];
+
     let playing = true;
-    document.getElementById("toggle").onclick = () => {
+    const toggleBtn = document.getElementById("toggle");
+    const scrub = document.getElementById("scrub");
+    const frameLabel = document.getElementById("frame-label");
+
+    anims[1].addEventListener("enterFrame", () => {
+      if (!playing || !anims[1].totalFrames) return;
+      const pct = Math.round((anims[1].currentFrame / anims[1].totalFrames) * 100);
+      scrub.value = String(pct);
+      frameLabel.textContent = `${pct}%`;
+    });
+
+    toggleBtn.onclick = () => {
       playing = !playing;
-      playing ? (orbit.play(), meter.play()) : (orbit.pause(), meter.pause());
+      toggleBtn.textContent = playing ? "Pause" : "Play";
+      anims.forEach(a => (playing ? a.play() : a.pause()));
     };
+
     document.getElementById("replay").onclick = () => {
-      orbit.goToAndPlay(0, true);
-      meter.goToAndPlay(0, true);
+      anims.forEach(a => a.goToAndPlay(0, true));
       playing = true;
+      toggleBtn.textContent = "Pause";
+    };
+
+    document.querySelectorAll(".speed").forEach(btn => {
+      btn.onclick = () => {
+        const s = parseFloat(btn.dataset.speed);
+        anims.forEach(a => a.setSpeed(s));
+        document.querySelectorAll(".speed").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+      };
+    });
+
+    scrub.oninput = () => {
+      const pct = parseFloat(scrub.value) / 100;
+      frameLabel.textContent = `${Math.round(pct * 100)}%`;
+      playing = false;
+      toggleBtn.textContent = "Play";
+      anims.forEach(a => a.goToAndStop(Math.floor(a.totalFrames * pct), true));
+    };
+
+    const themeBtn = document.getElementById("theme");
+    themeBtn.onclick = () => {
+      const html = document.documentElement;
+      const next = html.dataset.theme === "dark" ? "light" : "dark";
+      html.dataset.theme = next;
+      themeBtn.textContent = next === "dark" ? "Light Theme" : "Dark Theme";
     };
   </script>
 </body>

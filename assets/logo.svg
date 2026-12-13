@@ -1,0 +1,58 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="maxel logo (dark)">
+  <defs>
+    <linearGradient id="bg-dark" x1="24" y1="24" x2="488" y2="488" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0A0E17"/>
+      <stop offset="100%" stop-color="#141C2E"/>
+    </linearGradient>
+    <radialGradient id="glow-dark" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#FF6600" stop-opacity="0.24"/>
+      <stop offset="65%" stop-color="#38BDF8" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#0A0E17" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="core-dark" x1="130" y1="120" x2="380" y2="390" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#0B101B"/>
+    </linearGradient>
+    <linearGradient id="m-grad-dark" x1="180" y1="190" x2="332" y2="335" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <linearGradient id="spark-dark" x1="256" y1="180" x2="256" y2="245" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFB020"/>
+      <stop offset="100%" stop-color="#FF6600"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Squircle container -->
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#bg-dark)" stroke="#25324B" stroke-width="6"/>
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#glow-dark)"/>
+
+  <!-- Outer calibration orbit -->
+  <circle cx="256" cy="256" r="206" stroke="#23304A" stroke-width="2.5" stroke-dasharray="6 10" opacity="0.8"/>
+
+  <!-- 5-Axis precision ring -->
+  <g>
+    <path d="M 280.77 79.73 A 178.00 178.00 0 0 1 415.99 177.97" stroke="#FF6600" stroke-width="14" stroke-linecap="round"/>
+    <path d="M 431.30 225.09 A 178.00 178.00 0 0 1 379.65 384.04" stroke="#F59E0B" stroke-width="14" stroke-linecap="round"/>
+    <path d="M 339.57 413.16 A 178.00 178.00 0 0 1 172.43 413.16" stroke="#22C55E" stroke-width="14" stroke-linecap="round"/>
+    <path d="M 132.35 384.04 A 178.00 178.00 0 0 1 80.70 225.09" stroke="#38BDF8" stroke-width="14" stroke-linecap="round"/>
+    <path d="M 96.01 177.97 A 178.00 178.00 0 0 1 231.23 79.73" stroke="#A78BFA" stroke-width="14" stroke-linecap="round"/>
+  </g>
+
+  <!-- 5-Axis constellation nodes -->
+  <g>
+    <circle cx="377.08" cy="89.34" r="6.5" fill="#FF6600"/>
+    <circle cx="451.92" cy="319.66" r="6.5" fill="#F59E0B"/>
+    <circle cx="256.00" cy="462.00" r="6.5" fill="#22C55E"/>
+    <circle cx="60.08" cy="319.66" r="6.5" fill="#38BDF8"/>
+    <circle cx="134.92" cy="89.34" r="6.5" fill="#A78BFA"/>
+  </g>
+
+  <!-- Hexagonal obsidian emblem core -->
+  <path d="M 377.24 186.00 L 377.24 326.00 L 256.00 396.00 L 134.76 326.00 L 134.76 186.00 L 256.00 116.00 Z" fill="url(#core-dark)" stroke="#2A3854" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="256" cy="256" r="118" stroke="#FF6600" stroke-opacity="0.16" stroke-width="2"/>
+
+  <!-- Geometric M prism monogram & apex spark -->
+  <path d="M 181.48 329.56 L 181.48 225.88 L 210.64 206.44 L 256.00 271.24 L 301.36 206.44 L 330.52 225.88 L 330.52 329.56 L 301.36 329.56 L 301.36 251.80 L 256.00 313.36 L 210.64 251.80 L 210.64 329.56 Z" fill="url(#m-grad-dark)"/>
+  <path d="M 256.00 196.72 L 272.20 217.78 L 256.00 238.84 L 239.80 217.78 Z" fill="url(#spark-dark)"/>
+</svg>

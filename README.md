@@ -8,6 +8,7 @@
 
 <br />
 
+[![CI](https://github.com/ArioMoniri/maxel/actions/workflows/ci.yml/badge.svg)](https://github.com/ArioMoniri/maxel/actions/workflows/ci.yml)
 [![MIT License](https://img.shields.io/badge/license-MIT-22C55E?style=flat-square)](./LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-38BDF8?style=flat-square&logo=python&logoColor=white)](./skills/maxel/scripts/maxel_audit.py)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-SKILL.md-FF6600?style=flat-square)](./skills/maxel/SKILL.md)
@@ -47,7 +48,11 @@ python3 .agents/skills/maxel/scripts/maxel_audit.py --repo . --scan-sessions
 ---
 
 <div align="center">
-  <img src="./assets/axes-pulse.svg" alt="EL ST PT PL EQ five axes" width="100%" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/axes-pulse.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/axes-pulse-light.svg" />
+    <img src="./assets/axes-pulse.svg" alt="EL ST PT PL EQ five axes" width="100%" />
+  </picture>
 </div>
 
 ### 🧭 Two Modes, One Skill
@@ -128,15 +133,17 @@ Full rubric & anti-patterns live in [`skills/maxel/references/rubric.md`](./skil
 </details>
 
 <details>
-<summary><b>✨ Lottie JSON &amp; Animated Assets</b></summary>
+<summary><b>✨ Brand Logos, 60fps Lottie JSON &amp; Animated Assets</b></summary>
 <br />
 
-GitHub's Markdown sanitizer strips `<script>` and `<lottie-player>` tags, so this README pairs **native animated SVGs** (dark/light `<picture>` aware) and an **animated terminal GIF** with raw **Lottie JSON** files plus an interactive local/Pages player:
+GitHub's Markdown sanitizer strips `<script>` and `<lottie-player>` tags, so this README pairs **native animated SVGs** (dark/light `<picture>` aware) and an **animated terminal GIF** with raw **60fps Lottie v5.9.6 JSON** files plus an interactive showcase player:
 
-- [`assets/lottie/maxel-orbit.json`](./assets/lottie/maxel-orbit.json) — Orbital emblem (Lottie v5.9.6)
-- [`assets/lottie/score-meter.json`](./assets/lottie/score-meter.json) — 5-axis animated meter (Lottie v5.9.6)
-- [`docs/preview.html`](./docs/preview.html) — Interactive `lottie-web` player for both JSON files
-- [`assets/hero-dark.svg`](./assets/hero-dark.svg) · [`assets/hero-light.svg`](./assets/hero-light.svg) · [`assets/maxel-demo.gif`](./assets/maxel-demo.gif)
+- [`assets/logo.svg`](./assets/logo.svg) · [`assets/logo-light.svg`](./assets/logo-light.svg) — Standalone 512×512 geometric `M` + 5-axis vector marks
+- [`assets/lottie/maxel-logo-reveal.json`](./assets/lottie/maxel-logo-reveal.json) — 60fps Trim-Path logo reveal (Lottie v5.9.6)
+- [`assets/lottie/maxel-orbit.json`](./assets/lottie/maxel-orbit.json) — 60fps 5-axis orbital emblem + sonar pulse (Lottie v5.9.6)
+- [`assets/lottie/score-meter.json`](./assets/lottie/score-meter.json) — 60fps 5-axis Trim-Path readiness gauge + `42/50` gate (Lottie v5.9.6)
+- [`docs/preview.html`](./docs/preview.html) — Interactive `lottie-web` showcase with theme toggle, speed controls, and frame scrubber
+- [`assets/hero-dark.svg`](./assets/hero-dark.svg) · [`assets/hero-light.svg`](./assets/hero-light.svg) · [`assets/axes-pulse.svg`](./assets/axes-pulse.svg) · [`assets/axes-pulse-light.svg`](./assets/axes-pulse-light.svg) · [`assets/maxel-demo.gif`](./assets/maxel-demo.gif)
 
 </details>
 
