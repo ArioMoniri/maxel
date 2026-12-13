@@ -58,6 +58,21 @@ class TestCliFlags(unittest.TestCase):
             self.assertIn("| **EL** · Execution Leverage |", md)
             self.assertIn("| **PL** · Planning |", md)
 
+    def test_text_output_includes_ascii_banner_and_respects_no_banner(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            with_banner = io.StringIO()
+            with redirect_stdout(with_banner):
+                rc = maxel_audit.main(["--repo", tmp, "--no-color"])
+            self.assertEqual(rc, 0)
+            self.assertIn("███╗   ███╗", with_banner.getvalue())
+            self.assertIn("Y Combinator (YC) Paxel", with_banner.getvalue())
+
+            without_banner = io.StringIO()
+            with redirect_stdout(without_banner):
+                rc2 = maxel_audit.main(["--repo", tmp, "--no-banner", "--no-color"])
+            self.assertEqual(rc2, 0)
+            self.assertNotIn("███╗   ███╗", without_banner.getvalue())
+
 
 if __name__ == "__main__":
     unittest.main()

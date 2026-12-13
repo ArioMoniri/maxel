@@ -435,12 +435,67 @@ def load_paxel_report(report_path: Path) -> dict[str, Any]:
         return {"error": f"Could not read Paxel report: {exc}"}
 
 
+MAXEL_ASCII_BANNER: tuple[tuple[str, str], ...] = (
+    ("╔═════════╗", "  ███╗   ███╗ █████╗ ██╗  ██╗███████╗██╗     "),
+    ("║ █▄   ▄█ ║", "  ████╗ ████║██╔══██╗╚██╗██╔╝██╔════╝██║     "),
+    ("║ ██▀▄▀██ ║", "  ██╔████╔██║███████║ ╚███╔╝ █████╗  ██║     "),
+    ("║ ██ ▀ ██ ║", "  ██║╚██╔╝██║██╔══██║ ██╔██╗ ██╔══╝  ██║     "),
+    ("║ ██   ██ ║", "  ██║ ╚═╝ ██║██║  ██║██╔╝ ██╗███████╗███████╗"),
+    ("╚═════════╝", "  ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝╚══════╝╚══════╝"),
+)
+
+_ANSI_RESET = "\033[0m"
+_ANSI_BOLD = "\033[1m"
+_ANSI_DIM = "\033[2m"
+_ANSI_YC_TILE = "\033[1;97;48;5;202m"
+_ANSI_YC_ORANGE = "\033[38;5;202m"
+_ANSI_YC_CREAM = "\033[38;5;230m"
+_ANSI_GRADIENT = (
+    "\033[38;5;202m",  # YC Orange #FF6600
+    "\033[38;5;202m",
+    "\033[38;5;208m",
+    "\033[38;5;214m",
+    "\033[38;5;230m",  # YC Warm Cream
+    "\033[38;5;248m",
+)
+_AXIS_ANSI = {
+    "EL": "\033[38;5;202m",
+    "ST": "\033[38;5;208m",
+    "PT": "\033[38;5;42m",
+    "PL": "\033[38;5;214m",
+    "EQ": "\033[38;5;230m",
+}
+
+
+def _use_color(no_color: bool = False) -> bool:
+    if no_color or os.environ.get("NO_COLOR"):
+        return False
+    if os.environ.get("FORCE_COLOR"):
+        return True
+    return sys.stdout.isatty()
+
+
+def format_ascii_banner(color: bool = False) -> str:
+    lines: list[str] = []
+    for idx, (badge, word) in enumerate(MAXEL_ASCII_BANNER):
+        if color:
+            lines.append(
+                f"  {_ANSI_YC_TILE} {badge} {_ANSI_RESET}"
+                f"{_ANSI_BOLD}{_ANSI_GRADIENT[idx]}{word}{_ANSI_RESET}"
+            )
+        else:
+            lines.append(f"  {badge}{word}")
+    tagline = "  Y Combinator (YC) Paxel · 5-Axis Local Readiness CLI"
+    lines.append(f"{_ANSI_YC_ORANGE}{_ANSI_BOLD}{tagline}{_ANSI_RESET}" if color else tagline)
+    return "\n".join(lines)
+
+
 def _bar(score: float, width: int = 10) -> str:
     filled = max(0, min(width, round(score)))
     return "█" * filled + "░" * (width - filled)
 
 
-def print_report(result: dict[str, Any]) -> None:
+def print_report(result: dict[str, Any], *, show_banner: bool = True, color: bool = False) -> None:
     total = result["total_score"]
     grade = (
         "Paxel-Ready"
@@ -449,20 +504,31 @@ def print_report(result: dict[str, Any]) -> None:
         if total >= 32
         else "Early — Add Evidence"
     )
+    if show_banner:
+        print()
+        print(format_ascii_banner(color=color))
+
     header = f"  MAXEL LOCAL READINESS AUDIT  ·  {total:4.1f} / 50.0  ({grade})"
     box_w = max(64, len(header) + 2)
-    print(f"\n╔{'═' * box_w}╗")
-    print(f"║{header:<{box_w}}║")
-    print(f"╚{'═' * box_w}╝")
-    print(f"  Repo: {result['repo']}\n")
+    border_c = "\033[38;5;42m" if (color and total >= 42) else ("\033[38;5;214m" if color else "")
+    rst = _ANSI_RESET if color else ""
+    bold = _ANSI_BOLD if color else ""
+    dim = _ANSI_DIM if color else ""
+    print(f"\n{border_c}╔{'═' * box_w}╗{rst}")
+    print(f"{border_c}║{bold}{header:<{box_w}}{rst}{border_c}║{rst}")
+    print(f"{border_c}╚{'═' * box_w}╝{rst}")
+    print(f"  {dim}Repo:{rst} {result['repo']}\n")
 
     for ax in result["axes"]:
         bar = _bar(ax["score"])
-        print(f"  [{ax['code']}] {ax['label']:<20} {bar}  {ax['score']:4.1f}/10")
+        ax_c = _AXIS_ANSI.get(ax["code"], "") if color else ""
+        print(f"  {ax_c}{bold}[{ax['code']}]{rst} {ax['label']:<20} {ax_c}{bar}{rst}  {bold}{ax['score']:4.1f}/10{rst}")
         for item in ax["evidence"]:
-            print(f"       ✓ {item}")
+            ok_c = "\033[38;5;42m" if color else ""
+            print(f"       {ok_c}✓{rst} {item}")
         for gap in ax["gaps"]:
-            print(f"       → {gap}")
+            gap_c = "\033[38;5;214m" if color else ""
+            print(f"       {gap_c}→{rst} {gap}")
         print()
 
     if "sessions" in result:
@@ -637,6 +703,16 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="Exit with code 1 if local readiness score is below this threshold (useful for CI gates)",
     )
+    parser.add_argument(
+        "--no-banner",
+        action="store_true",
+        help="Suppress the CLI ASCII art header in text output",
+    )
+    parser.add_argument(
+        "--no-color",
+        action="store_true",
+        help="Disable ANSI colors in text output",
+    )
     args = parser.parse_args(argv)
 
     repo_path = Path(args.repo)
@@ -664,7 +740,11 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"  + Created {p}")
             for p in scaffold_summary["skipped"]:
                 print(f"  · Kept existing {p}")
-        print_report(result)
+        print_report(
+            result,
+            show_banner=not args.no_banner,
+            color=_use_color(no_color=args.no_color),
+        )
 
     if args.min_score is not None and result["total_score"] < args.min_score:
         print(
