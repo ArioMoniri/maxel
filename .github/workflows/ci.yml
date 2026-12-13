@@ -50,7 +50,7 @@ jobs:
           ]
           for s in svgs:
               ET.parse(s)
-          for img in ['assets/yc-logo.png', 'assets/yc-cli-art.png', 'assets/yc-cli-demo.gif', 'assets/yc-lottie-demo.gif']:
+          for img in ['assets/yc-logo.png', 'assets/yc-cli-art.png', 'assets/yc-cli-demo.gif', 'assets/yc-readiness-gauge.gif']:
               assert pathlib.Path(img).stat().st_size > 1024, img
           print(f'All {len(lotties)} Lottie JSON, {len(svgs)} SVG & 4 visual assets valid.')
           "
