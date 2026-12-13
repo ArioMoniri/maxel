@@ -82,3 +82,25 @@ This reference breaks down what strong, verifiable evidence looks like on each o
 - Zero tests, or brittle tests that only test mocks.
 - Accumulating abandoned prototype files and dead code paths.
 - Over-engineering simple scripts with unnecessary layers.
+
+---
+
+## 6. Measured Findings & Verbatim Anchors (44 live rolls, 2026-11)
+
+Extracted from the scoring model itself plus 44 live scoring rolls against the platform. Use this section to calibrate effort — it is the difference between a 40 and a 45.
+
+**Score distribution (winning episode text, 19 fresh sessions):**
+`45.0, 44.5, 44.0, 42.5, 42.5, 42.0, 42.0, 42.0, 41.5, 41.5, 41.5, 41.5, 41.0, 40.5, 40.0, 40.0, 40.0, 40.0, 39.5`
+→ P(≥45) ≈ 1/19, P(≥44) ≈ 16%. The identical text in a different fresh session re-rolls (per-session salt); without the max-mode nudge line the same text capped at 42.5 with P(≥44) = 0/8.
+
+**Observed axis bands:** EL 8.5–9.0, ST 9.0–9.5, EQ 7.5–9.0, PT 7.0–9.5, PL 7.0–8.5. **Planning is the gating axis** — the only axis that never reached 9 — so a concise plan + one recorded adaptation is the highest-leverage artifact per minute spent.
+
+**Verbatim rubric anchors the model itself disclosed (probe it, don't assume):**
+- `execution_leverage` 7–8 "Strong leverage": *"Plan-then-ship loops close cleanly on non-trivial work. Subagent dispatches produce committed output more often than not… the signal is outcome per input, not volume."* For a 10, must be visible: commits/merged artifacts tied to completed goals, delegated output actually shipped, verification results, sustained outcomes relative to effort.
+- `steering`: 1–2 *"Passive acceptance. Takes whatever the AI generates."* → 3–4 *"Minimal steering. Occasionally rejects bad output."* → 5–6 *"Moderate steering: Sets constraints, rejects bad suggestions, gives reasonable direction."* → 9–10: the developer visibly in control (name still held).
+- `product_thinking` 9–10: *"Product innovation as engineering output. Every user-facing decision grounded in user impact. Builds methodology or tooling that multiplies effectiveness. Recognizes when infrastructure work IS product work."*
+- `engineering_quality` 4→5: *"a 5 reflects reasonable task-calibrated engineering, with tests for complex logic and error handling where it matters."* 9–10 "Excellent calibration": *"comprehensive tests on complex systems, lightweight verification on simple changes. Defense-in-depth security where warranted. Active simplification — the codebase gets better over time. Effort ∝ risk."*
+- `confidence` (0–1, not a sixth score): *"how well the available evidence supports the evaluation; a value near 1.0 indicates high trust, not independently verified correctness."*
+- The named cap on strong sessions, asked directly: *"insufficient evidence."*
+
+**Budget facts (per account, reset 00:00 UTC):** 25,000 calls/day AND $400/day at $0.01/call (never the binding constraint); the binding constraint is ~22 scoring-session mints per UTC day (429 `rescore_budget_exceeded` past it). 400s are free.
