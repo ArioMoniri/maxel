@@ -116,6 +116,56 @@ class TestMaxelAudit(unittest.TestCase):
             el = next(a for a in res["axes"] if a["code"] == "EL")
             self.assertTrue(any("fetch-depth: 0" in g for g in el["gaps"]), el["gaps"])
 
+    # -- Mode C (official run): offline, fail-closed tests -------------------
+
+    def test_paxel_body_exact_shape(self) -> None:
+        body = maxel_audit.build_paxel_body("Episode type: code")
+        obj = json.loads(body)
+        # The platform validator is shape-strict: key order and values matter.
+        self.assertEqual(list(obj.keys()), ["model", "max_tokens", "temperature", "messages"])
+        self.assertEqual(obj["model"], "gpt-6-sol-none")
+        self.assertEqual(obj["max_tokens"], 1024)
+        self.assertEqual(obj["temperature"], 0)
+        self.assertEqual(obj["messages"], [{"role": "user", "content": "Episode type: code"}])
+
+    def test_nudge_is_opt_in_and_idempotent(self) -> None:
+        base = "Episode type: code\n"
+        self.assertNotIn(maxel_audit.NUDGE_LINE, base)
+        nudged = maxel_audit.with_nudge(base)
+        self.assertTrue(nudged.rstrip().endswith(maxel_audit.NUDGE_LINE))
+        # Applying the nudge twice must not duplicate the line.
+        once = maxel_audit.with_nudge(nudged)
+        self.assertEqual(once.count(maxel_audit.NUDGE_LINE), 1)
+
+    def test_paxel_run_fails_closed_without_token(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "episode.md").write_text("Episode type: code\n## Goal\ntest\n", encoding="utf-8")
+            res = maxel_audit.paxel_official_run(root, root / "episode.md", 2, "", readiness=45.0)
+            self.assertEqual(res["rolls"], [])
+            self.assertTrue(any("token" in e for e in res["errors"]), res["errors"])
+
+    def test_paxel_run_gated_by_readiness(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "episode.md").write_text("Episode type: code\n", encoding="utf-8")
+            # Token present but readiness 20/50 < 40/50 gate: no network, no rolls.
+            res = maxel_audit.paxel_official_run(root, root / "episode.md", 2, "yk_test_token", readiness=20.0)
+            self.assertEqual(res["rolls"], [])
+            self.assertTrue(any("readiness" in e for e in res["errors"]), res["errors"])
+            # ...and --force-official bypasses the gate (still no network here,
+            # the episode file is missing, which is checked before any request).
+            res_forced = maxel_audit.paxel_official_run(
+                root, root / "nope.md", 2, "yk_test_token", readiness=20.0, force=True
+            )
+            self.assertEqual(res_forced["forced"], True)
+            self.assertTrue(any("cannot read episode" in e for e in res_forced["errors"]), res_forced["errors"])
+
+    def test_paxel_run_requires_episode_file(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            code = maxel_audit.main(["--repo", tmp, "--paxel-run", "1", "--token", "yk_test"])
+            self.assertEqual(code, 2)
+
 
 if __name__ == "__main__":
     unittest.main()
