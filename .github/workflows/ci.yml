@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run unit & installer tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Check installer syntax
+        run: bash -n install.sh
+
+      - name: Validate Lottie JSON & SVG assets
+        run: |
+          python3 -c "
+          import json, xml.etree.ElementTree as ET
+          for p in ['assets/lottie/maxel-orbit.json', 'assets/lottie/score-meter.json']:
+              d = json.load(open(p))
+              assert d['v'] == '5.9.6' and len(d['layers']) >= 3, p
+          for s in ['assets/hero-dark.svg', 'assets/hero-light.svg', 'assets/axes-pulse.svg']:
+              ET.parse(s)
+          print('All Lottie JSON & SVG assets valid.')
+          "
+
+      - name: Run maxel self-audit readiness gate
+        run: python3 skills/maxel/scripts/maxel_audit.py --repo . --min-score 42
